@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+
+- Keep the tutor's public profile as a single Russian-language home page with anchor-linked sections; store uploaded media as Lovable asset pointers to keep binary files out of the repository.
