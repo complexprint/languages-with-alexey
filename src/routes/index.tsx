@@ -14,9 +14,6 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import portrait from "@/assets/aleksei-portrait.jpeg.asset.json";
-import profilePortrait from "@/assets/aleksei-profile.jpeg.asset.json";
-import speakingPhoto from "@/assets/aleksei-speaking.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -129,7 +126,7 @@ function HomePage() {
           </div>
           <div className="hero-proof">
             <div className="proof-faces" aria-hidden="true">
-              <img src={profilePortrait.url} alt="" />
+              <img src="/aleksei-profile.jpeg" alt="" />
               <span>DE</span>
               <span>你好</span>
             </div>
@@ -137,7 +134,7 @@ function HomePage() {
           </div>
         </div>
         <div className="hero-image-wrap">
-          <img className="hero-image" src={portrait.url} alt="Алексей Беспечный, преподаватель языков" />
+          <img className="hero-image" src="/aleksei-portrait.jpeg" alt="Алексей Беспечный, преподаватель языков" />
           <div className="image-caption">
             <span className="caption-marker"><Globe2 aria-hidden="true" /></span>
             <span><strong>Австрия</strong><small>дом и немецкая среда с 2018 года</small></span>
@@ -206,7 +203,7 @@ function HomePage() {
 
       <section className="approach-section section-shell">
         <div className="approach-photo">
-          <img src={speakingPhoto.url} alt="Алексей на международном мероприятии в Австрии" loading="lazy" />
+          <img src="/aleksei-speaking.jpg" alt="Алексей на международном мероприятии в Австрии" loading="lazy" />
           <span className="photo-note">Языки — чтобы быть<br />ближе к людям.</span>
         </div>
         <div className="approach-copy">

@@ -31,4 +31,4 @@ use the editor.
 
 ## Application structure
 
-- Keep the tutor's public profile as a single Russian-language home page with anchor-linked sections; store uploaded media as Lovable asset pointers to keep binary files out of the repository.
+- Keep the tutor's public profile as a single Russian-language home page with anchor-linked sections; store its photos as committed files in `public/` and reference them with root-relative URLs so GitHub copies run independently.
