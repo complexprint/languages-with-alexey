@@ -1,0 +1,5 @@
+- [ ] Add the live-German comparison and supplied teaching advantages.
+- [ ] Add the award photo and ORF interview link.
+- [ ] Add Russian education timeline with institutional logos.
+- [ ] Use the supplied favicon and adapt the embedded video to Shorts.
+- [ ] Verify desktop/mobile rendering, existing route test, and build logs.
