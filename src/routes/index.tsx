@@ -38,11 +38,54 @@ export const Route = createFileRoute("/")({
 });
 
 const benefits = [
-  "Живой немецкий: естественные выражения и культура общения",
-  "Сложное становится понятным — объясняю по-русски",
-  "Практика с первых минут, без зубрёжки",
-  "Индивидуальный план под ваши цели и интересы",
-  "Ошибаться нормально: так язык становится вашим",
+  {
+    lead: "Готовлю к реалиям, а не к учебнику.",
+    detail:
+      "Уже на уроках вы слышите живую речь: темп, акценты, обороты и сленг. Приехав в Германию, Австрию или Швейцарию, вы понимаете людей, а не удивляетесь, что в жизни всё звучит иначе.",
+  },
+  {
+    lead: "Немецкий не из учебника.",
+    detail:
+      "Более восьми лет живой языковой среды — я знаю, как люди говорят на самом деле, а не только как написано в грамматике.",
+  },
+  {
+    lead: "Объясняю по-русски.",
+    detail:
+      "Понятно с первого урока: разбираем логику языка, а не зубрим правила на чужом языке.",
+  },
+  {
+    lead: "Живой опыт.",
+    detail:
+      "Живу в Австрии с 2018 года, учился на английском и провёл полгода на Тайване. Знаю, как язык звучит в жизни.",
+  },
+  {
+    lead: "Практика с первых минут.",
+    detail: "Сразу говорим, а не повторяем фразы за учебником. Язык учится в разговоре.",
+  },
+  {
+    lead: "Программа под вашу цель.",
+    detail:
+      "Экзамен, переезд, работа или путешествие — под каждую задачу подбираю план и материалы.",
+  },
+  {
+    lead: "Никакого страха ошибок.",
+    detail:
+      "Ошибаться нормально и необходимо: говорим, исправляемся и говорим лучше — без осуждения и давления.",
+  },
+];
+
+const learnedGerman = [
+  "Чёткий, медленный Hochdeutsch с идеальной артикуляцией",
+  "Тексты и диалоги из учебника, где говорят «по правилам»",
+  "Слова и обороты, которые правильные, но почти не звучат в речи",
+  "Преподаватель, который учил язык в вузе, а не жил в среде",
+];
+
+const spokenGerman = [
+  "Быстрый темп, проглатывание окончаний, слитная речь",
+  "Региональные акценты: баварский, австрийский, швейцарский",
+  "Живые обороты и сленг, которых нет в словаре",
+  "То, как немцы и австрийцы реально строят фразы",
 ];
 
 const subjects = [
@@ -78,6 +121,32 @@ const subjects = [
   },
 ];
 
+const education = [
+  {
+    dates: "10.2023 — 06.2026",
+    name: "Бакалавриат, FH OÖ · Штайр",
+    logo: "/FHoo_logo.png",
+    logoAlt: "Логотип FH OÖ",
+    description:
+      "Обучение полностью на английском: деловая коммуникация и презентации. Практические кейсы и проекты с voestalpine и Nimbuscloud; навыки продаж на базе подготовки в области мехатроники.",
+  },
+  {
+    dates: "09.2024 — 02.2025",
+    name: "Providence University · Тайвань",
+    logo: "/providence-university-logo.png",
+    logoAlt: "Эмблема Providence University",
+    description: "Семестр по обмену с углублённым изучением китайского языка и культуры.",
+  },
+  {
+    dates: "09.2018 — 06.2023",
+    name: "HAK · Оберварт",
+    logo: "/HAK.svg",
+    logoAlt: "Логотип HAK",
+    description:
+      "Диплом Matura, специализация в управлении предприятием и менеджменте. Высокие результаты по основным предметам, включая предпринимательство, менеджмент и испанский язык.",
+  },
+];
+
 function HomePage() {
   return (
     <main>
@@ -87,6 +156,7 @@ function HomePage() {
           <span className="brand-name">Алексей Беспечный</span>
         </a>
         <nav className="desktop-nav" aria-label="Разделы сайта">
+          <a href="#german-in-life">Живой немецкий</a>
           <a href="#about">Обо мне</a>
           <a href="#lessons">Направления</a>
           <a href="#format">Формат занятий</a>
@@ -152,14 +222,51 @@ function HomePage() {
         <div className="ribbon-note"><span className="status-dot" />Первое знакомство — бесплатно</div>
       </div>
 
+      <section id="german-in-life" className="reality-section">
+        <div className="section-shell">
+          <div className="reality-heading">
+            <p className="eyebrow">Главная мысль</p>
+            <h2>Учебный немецкий <span>≠</span> живой немецкий</h2>
+            <p>
+              Вы годами учили немецкий в России, Казахстане или Украине, сдавали тесты и читали тексты —
+              а потом приезжаете в Германию, Австрию или Швейцарию и почти ничего не понимаете. Это не
+              ваша вина: так проявляется разрыв между языком по программе и тем, как люди говорят в жизни.
+            </p>
+          </div>
+          <div className="reality-columns">
+            <div className="reality-column">
+              <h3><span aria-hidden="true">×</span> Как учили дома</h3>
+              <ul>
+                {learnedGerman.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+            <div className="reality-column reality-column-live">
+              <h3><span aria-hidden="true">✓</span> Как говорят в жизни</h3>
+              <ul>
+                {spokenGerman.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="about" className="about-section section-shell">
         <div className="section-intro">
           <p className="eyebrow">Обо мне</p>
           <h2>Язык оживает,<br /><span>когда он вокруг.</span></h2>
           <p className="intro-copy">Учебник объясняет правила. Жизнь — как говорить естественно. Я помогаю увидеть и то, и другое.</p>
-          <div className="award-mark">
-            <span className="award-symbol"><span aria-hidden="true">✳</span></span>
-            <span><strong>Победитель SAG’S MULTI! · 2021</strong><small>Международный конкурс многоязычных ораторов в Австрии</small></span>
+          <div className="award-feature">
+            <img className="award-photo" src="/sagsmulti1.jpg" alt="Алексей на конкурсе SAG’S MULTI! в Австрии" loading="lazy" />
+            <div className="award-copy">
+              <span className="award-symbol" aria-hidden="true">✳</span>
+              <span>
+                <strong>Победитель SAG’S MULTI! · 2021</strong>
+                <small>Международный конкурс многоязычных ораторов в Австрии</small>
+                <a className="award-interview" href="https://burgenland.orf.at/stories/3125033/" target="_blank" rel="noreferrer">
+                  Интервью после победы <ArrowUpRight aria-hidden="true" />
+                </a>
+              </span>
+            </div>
           </div>
         </div>
         <div className="about-copy">
@@ -170,6 +277,26 @@ function HomePage() {
             <span><b>🇩🇪</b> Немецкий · C2</span>
             <span><b>🇬🇧</b> Английский · C1</span>
             <span><b>🇨🇳</b> Мандаринский · HSK 3</span>
+          </div>
+        </div>
+        <div className="education-section">
+          <div className="education-heading">
+            <p className="eyebrow">Образование</p>
+            <h3>Учёба и международный опыт</h3>
+          </div>
+          <div className="education-grid">
+            {education.map((item) => (
+              <article className="education-entry" key={item.name}>
+                <div className="education-logo">
+                  <img src={item.logo} alt={item.logoAlt} loading="lazy" />
+                </div>
+                <div className="education-entry-copy">
+                  <p className="education-date">{item.dates}</p>
+                  <h4>{item.name}</h4>
+                  <p>{item.description}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -211,7 +338,12 @@ function HomePage() {
           <h2>Больше жизни.<br /><span>Меньше зубрёжки.</span></h2>
           <p className="approach-lead">На каждом уроке есть место вашим целям, вопросам и собственному темпу.</p>
           <ul className="benefit-list">
-            {benefits.map((benefit) => <li key={benefit}><span><Check aria-hidden="true" /></span>{benefit}</li>)}
+            {benefits.map((benefit) => (
+              <li key={benefit.lead}>
+                <span><Check aria-hidden="true" /></span>
+                <p><strong>{benefit.lead}</strong> {benefit.detail}</p>
+              </li>
+            ))}
           </ul>
           <a className="text-action" href="https://www.youtube.com/shorts/823NcAUJnYo" target="_blank" rel="noreferrer">
             Посмотреть видео-знакомство <ArrowUpRight aria-hidden="true" />
