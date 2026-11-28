@@ -31,7 +31,34 @@ export const Route = createFileRoute("/")({
           "Немецкий с опытом жизни в Австрии, английский и мандаринский китайский. Онлайн, с объяснениями по-русски.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://alexey-deutsch.ru/" },
+      {
+        property: "og:image",
+        content: "https://alexey-deutsch.ru/aleksei-portrait.jpeg",
+      },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:image",
+        content: "https://alexey-deutsch.ru/aleksei-portrait.jpeg",
+      },
+    ],
+    links: [{ rel: "canonical", href: "https://alexey-deutsch.ru/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Алексей Беспечный",
+          jobTitle: "Преподаватель иностранных языков",
+          url: "https://alexey-deutsch.ru/",
+          sameAs: [
+            "https://www.youtube.com/@sss1de_l/shorts",
+            "https://t.me/+4368181411499",
+          ],
+          knowsLanguage: ["ru", "de", "en", "zh"],
+        }),
+      },
     ],
   }),
   component: HomePage,

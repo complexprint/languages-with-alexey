@@ -1,5 +1,4 @@
-- [x] Add the live-German comparison and supplied teaching advantages.
-- [x] Add the award photo and ORF interview link.
-- [x] Add Russian education timeline with institutional logos.
-- [x] Use the supplied favicon and adapt the embedded video to Shorts.
-- [x] Verify desktop/mobile rendering, existing route test, and build logs.
+- [x] Add homepage canonical URL, Open Graph URL/image, and Person JSON-LD.
+- [x] Confirm robots.txt and sitemap.xml match the requested public URLs.
+- [x] Confirm Russian document language and TanStack head rendering.
+- [x] Verify route metadata and sitemap output, then run the relevant route test.
