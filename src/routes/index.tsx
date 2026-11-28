@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowDown,
   ArrowRight,
@@ -433,6 +433,12 @@ function HomePage() {
             <a href="mailto:alekseibespechnyi@outlook.com"><span className="contact-icon"><BookOpenText aria-hidden="true" /></span><span><small>Электронная почта</small><strong>alekseibespechnyi@outlook.com</strong></span><ArrowUpRight aria-hidden="true" /></a>
           </div>
         </div>
+        <nav className="section-shell footer-landing-links" aria-label="Занятия для разных целей">
+          <p>Выберите направление</p>
+          <Link to="/shkola-i-vuz">Немецкий и английский для школы и вуза</Link>
+          <Link to="/pereezd-v-es">Немецкий для переезда в ЕС</Link>
+          <Link to="/kitayskiy-yazyk">Основы мандаринского китайского</Link>
+        </nav>
         <div className="section-shell footer-bottom">
           <a className="brand-mark footer-brand" href="#home"><span className="brand-monogram">А.</span><span className="brand-name">Алексей Беспечный</span></a>
           <p>Живые языки, живое общение.</p>

@@ -5,6 +5,15 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
   <url>
     <loc>https://alexey-deutsch.ru/</loc>
   </url>
+  <url>
+    <loc>https://alexey-deutsch.ru/shkola-i-vuz</loc>
+  </url>
+  <url>
+    <loc>https://alexey-deutsch.ru/pereezd-v-es</loc>
+  </url>
+  <url>
+    <loc>https://alexey-deutsch.ru/kitayskiy-yazyk</loc>
+  </url>
 </urlset>`;
 
 export const Route = createFileRoute("/sitemap.xml")({

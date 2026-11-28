@@ -33,3 +33,4 @@ use the editor.
 
 - Keep the tutor's public profile as a single Russian-language home page with anchor-linked sections; serve site-owned media such as photos and fonts from committed files in `public/` with root-relative URLs so GitHub copies run independently.
 - Keep TanStack file-based route modules under `src/routes/` with filenames matching their route IDs, so generated routing types and server endpoints stay in sync.
+- Keep the tutor's homepage as the anchor-linked profile; publish audience-specific landing pages as separate routes with their own metadata, local imagery, shared contact CTA, cross-links, and sitemap entries so each search intent has a crawlable destination.

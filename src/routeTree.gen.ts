@@ -10,11 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as KitayskiyYazykRouteImport } from './routes/kitayskiy-yazyk'
+import { Route as PereezdVEsRouteImport } from './routes/pereezd-v-es'
+import { Route as ShkolaIVuzRouteImport } from './routes/shkola-i-vuz'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitayskiyYazykRoute = KitayskiyYazykRouteImport.update({
+  id: '/kitayskiy-yazyk',
+  path: '/kitayskiy-yazyk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PereezdVEsRoute = PereezdVEsRouteImport.update({
+  id: '/pereezd-v-es',
+  path: '/pereezd-v-es',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShkolaIVuzRoute = ShkolaIVuzRouteImport.update({
+  id: '/shkola-i-vuz',
+  path: '/shkola-i-vuz',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -25,27 +43,55 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/kitayskiy-yazyk': typeof KitayskiyYazykRoute
+  '/pereezd-v-es': typeof PereezdVEsRoute
+  '/shkola-i-vuz': typeof ShkolaIVuzRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/kitayskiy-yazyk': typeof KitayskiyYazykRoute
+  '/pereezd-v-es': typeof PereezdVEsRoute
+  '/shkola-i-vuz': typeof ShkolaIVuzRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/kitayskiy-yazyk': typeof KitayskiyYazykRoute
+  '/pereezd-v-es': typeof PereezdVEsRoute
+  '/shkola-i-vuz': typeof ShkolaIVuzRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sitemap.xml'
+  fullPaths:
+    | '/'
+    | '/kitayskiy-yazyk'
+    | '/pereezd-v-es'
+    | '/shkola-i-vuz'
+    | '/sitemap.xml'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sitemap.xml'
-  id: '__root__' | '/' | '/sitemap.xml'
+  to:
+    | '/'
+    | '/kitayskiy-yazyk'
+    | '/pereezd-v-es'
+    | '/shkola-i-vuz'
+    | '/sitemap.xml'
+  id:
+    | '__root__'
+    | '/'
+    | '/kitayskiy-yazyk'
+    | '/pereezd-v-es'
+    | '/shkola-i-vuz'
+    | '/sitemap.xml'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  KitayskiyYazykRoute: typeof KitayskiyYazykRoute
+  PereezdVEsRoute: typeof PereezdVEsRoute
+  ShkolaIVuzRoute: typeof ShkolaIVuzRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
@@ -56,6 +102,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kitayskiy-yazyk': {
+      id: '/kitayskiy-yazyk'
+      path: '/kitayskiy-yazyk'
+      fullPath: '/kitayskiy-yazyk'
+      preLoaderRoute: typeof KitayskiyYazykRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pereezd-v-es': {
+      id: '/pereezd-v-es'
+      path: '/pereezd-v-es'
+      fullPath: '/pereezd-v-es'
+      preLoaderRoute: typeof PereezdVEsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shkola-i-vuz': {
+      id: '/shkola-i-vuz'
+      path: '/shkola-i-vuz'
+      fullPath: '/shkola-i-vuz'
+      preLoaderRoute: typeof ShkolaIVuzRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -70,6 +137,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  KitayskiyYazykRoute: KitayskiyYazykRoute,
+  PereezdVEsRoute: PereezdVEsRoute,
+  ShkolaIVuzRoute: ShkolaIVuzRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
