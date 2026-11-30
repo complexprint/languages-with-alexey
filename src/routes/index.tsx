@@ -7,9 +7,12 @@ import {
   Check,
   Clock3,
   Globe2,
+  GraduationCap,
   Languages,
   MessageCircle,
   MonitorPlay,
+  PlaneTakeoff,
+  Sparkles,
   UsersRound,
 } from "lucide-react";
 
@@ -63,6 +66,27 @@ export const Route = createFileRoute("/")({
   }),
   component: HomePage,
 });
+
+const directionRoutes = [
+  {
+    to: "/shkola-i-vuz" as const,
+    icon: GraduationCap,
+    title: "Немецкий и английский для школы и вуза",
+    hint: "Домашка, контрольные, логика без зубрёжки",
+  },
+  {
+    to: "/pereezd-v-es" as const,
+    icon: PlaneTakeoff,
+    title: "Немецкий для переезда в ЕС",
+    hint: "Учёба, работа и адаптация в Европе",
+  },
+  {
+    to: "/kitayskiy-yazyk" as const,
+    icon: Sparkles,
+    title: "Основы мандаринского китайского",
+    hint: "Пиньинь, тоны и старт с нуля",
+  },
+];
 
 const benefits = [
   {
@@ -174,6 +198,49 @@ const education = [
   },
 ];
 
+function DirectionQuickBar() {
+  return (
+    <nav
+      aria-label="Выберите направление"
+      className="mx-auto my-6 max-w-6xl px-4 sm:px-6"
+    >
+      <div className="rounded-2xl border border-black/10 bg-amber-50/70 p-4 shadow-xs backdrop-blur-xs sm:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold uppercase tracking-wider text-neutral-600">
+            Выберите направление
+          </span>
+          
+        </div>
+        <div className="grid gap-3 md:grid-cols-3">
+          {directionRoutes.map(({ to, icon: Icon, title, hint }) => (
+            <Link
+              key={to}
+              to={to}
+              className="group flex items-start justify-between gap-3 rounded-xl border border-black/10 bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-neutral-900/30 hover:shadow-sm"
+            >
+              <div className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-neutral-900 text-white transition group-hover:bg-emerald-700">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <div className="text-sm font-semibold leading-snug text-neutral-900 group-hover:text-emerald-800">
+                    {title}
+                  </div>
+                  <div className="mt-0.5 text-xs text-neutral-600">{hint}</div>
+                </div>
+              </div>
+              <ArrowUpRight
+                className="mt-0.5 h-4 w-4 shrink-0 text-neutral-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-900"
+                aria-hidden="true"
+              />
+            </Link>
+          ))}
+        </div>
+      </div>
+    </nav>
+  );
+}
+
 function HomePage() {
   return (
     <main>
@@ -248,6 +315,9 @@ function HomePage() {
         <div><strong>3</strong><span>языка для занятий</span></div>
         <div className="ribbon-note"><span className="status-dot" />Первое знакомство — бесплатно</div>
       </div>
+
+      {/* Быстрый выбор направления сразу после первого экрана */}
+      <DirectionQuickBar />
 
       <section id="german-in-life" className="reality-section">
         <div className="section-shell">
@@ -335,7 +405,7 @@ function HomePage() {
               <p className="eyebrow">Чем я могу помочь</p>
               <h2>Ваш язык.<br /><span>Ваша цель.</span></h2>
             </div>
-            <p className="heading-note">Выберите направление — и вместе превратим «когда-нибудь заговорю» в конкретный следующий шаг.</p>
+            <p className="heading-note">Выберите язык или сразу перейдите на страницу под вашу задачу.</p>
           </div>
           <div className="language-grid">
             {subjects.map((subject, index) => (
@@ -351,6 +421,35 @@ function HomePage() {
                 </a>
               </article>
             ))}
+          </div>
+
+          {/* Наглядный блок выбора направления в середине страницы */}
+          <div className="mt-8 rounded-2xl border border-black/10 bg-white/90 p-5 sm:p-6">
+            <div className="mb-4 flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+              <h3 className="text-lg font-semibold text-neutral-900">Выберите направление</h3>
+              <p className="text-sm text-neutral-600">
+                Подробная программа и фокус под каждую цель:
+              </p>
+            </div>
+            <div className="grid gap-3 md:grid-cols-3">
+              {directionRoutes.map(({ to, title, hint }) => (
+                <Link
+                  key={to}
+                  to={to}
+                  className="group flex flex-col justify-between rounded-xl border border-black/10 bg-neutral-50/70 p-4 transition hover:border-neutral-900/30 hover:bg-white hover:shadow-xs"
+                >
+                  <div>
+                    <div className="text-sm font-semibold text-neutral-900 group-hover:text-emerald-800">
+                      {title}
+                    </div>
+                    <p className="mt-1 text-xs text-neutral-600">{hint}</p>
+                  </div>
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-neutral-800">
+                    Открыть страницу <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -434,7 +533,7 @@ function HomePage() {
           </div>
         </div>
         <nav className="section-shell footer-landing-links" aria-label="Занятия для разных целей">
-          <p>Выберите направление</p>
+          <p>Специализированные страницы</p>
           <Link to="/shkola-i-vuz">Немецкий и английский для школы и вуза</Link>
           <Link to="/pereezd-v-es">Немецкий для переезда в ЕС</Link>
           <Link to="/kitayskiy-yazyk">Основы мандаринского китайского</Link>
