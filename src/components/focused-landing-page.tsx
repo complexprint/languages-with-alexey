@@ -7,6 +7,7 @@ import {
   MessageCircle,
   MonitorPlay,
   UsersRound,
+  Wallet,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -43,6 +44,8 @@ const contactOptions = [
   { href: "mailto:alekseibespechnyi@outlook.com", label: "Email", icon: ArrowUpRight },
 ];
 
+const LESSON_PRICE_LABEL = "15 € · 15 $ · 15 USDT";
+
 export function FocusedLandingPage({ content }: { content: FocusedLandingPageContent }) {
   return (
     <main className="focused-landing">
@@ -75,7 +78,13 @@ export function FocusedLandingPage({ content }: { content: FocusedLandingPageCon
                 Записаться на бесплатную встречу <ArrowRight aria-hidden="true" />
               </a>
             </Button>
-            <p className="focused-free-note"><Check aria-hidden="true" /> Первое знакомство бесплатно</p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+              <p className="focused-free-note"><Check aria-hidden="true" /> Первое знакомство бесплатно</p>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-amber-50/90 px-3 py-1 font-medium text-neutral-900">
+                <Wallet className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
+                Занятие: {LESSON_PRICE_LABEL}
+              </span>
+            </div>
           </div>
         </div>
         <figure className="focused-visual">
@@ -128,6 +137,9 @@ export function FocusedLandingPage({ content }: { content: FocusedLandingPageCon
             <p className="eyebrow">Формат и контакты</p>
             <h2 id="focused-contact-heading">{content.contactHeading}</h2>
             <p>{content.contactText}</p>
+            <p className="mt-2 text-sm font-medium text-neutral-900">
+              Стоимость занятия: <strong>15 €</strong>, <strong>15 $</strong> или <strong>15 USDT</strong>. Первая встреча-знакомство — бесплатно.
+            </p>
             <Button asChild size="lg" className="focused-contact-cta">
               <a href="https://wa.me/4368181411499" target="_blank" rel="noreferrer">
                 Записаться на пробный урок <ArrowRight aria-hidden="true" />
@@ -156,7 +168,7 @@ export function FocusedLandingPage({ content }: { content: FocusedLandingPageCon
             </div>
             <div className="focused-format-item">
               <span><Clock3 aria-hidden="true" /></span>
-              <p><strong>60–90 минут</strong><small>Продолжительность подбираем под задачу</small></p>
+              <p><strong>60–90 минут · {LESSON_PRICE_LABEL}</strong><small>Продолжительность подбираем под задачу</small></p>
             </div>
             <div className="focused-format-item">
               <span><Check aria-hidden="true" /></span>
