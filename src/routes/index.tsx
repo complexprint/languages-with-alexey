@@ -209,7 +209,9 @@ function DirectionQuickBar() {
           <span className="text-xs font-semibold uppercase tracking-wider text-neutral-600">
             Выберите направление
           </span>
-          
+          <span className="text-xs text-neutral-500">
+            Отдельные страницы под конкретную задачу
+          </span>
         </div>
         <div className="grid gap-3 md:grid-cols-3">
           {directionRoutes.map(({ to, icon: Icon, title, hint }) => (
@@ -312,11 +314,10 @@ function HomePage() {
       <div className="fact-ribbon" aria-label="Квалификация и формат">
         <div><strong>8+</strong><span>лет в Австрии</span></div>
         <div><strong>C2</strong><span>немецкий</span></div>
-        <div><strong>3</strong><span>языка для занятий</span></div>
+        <div><strong>15 €</strong><span>или 1500р / 15 USDT</span></div>
         <div className="ribbon-note"><span className="status-dot" />Первое знакомство — бесплатно</div>
       </div>
 
-      {/* Быстрый выбор направления сразу после первого экрана */}
       <DirectionQuickBar />
 
       <section id="german-in-life" className="reality-section">
@@ -423,7 +424,6 @@ function HomePage() {
             ))}
           </div>
 
-          {/* Наглядный блок выбора направления в середине страницы */}
           <div className="mt-8 rounded-2xl border border-black/10 bg-white/90 p-5 sm:p-6">
             <div className="mb-4 flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
               <h3 className="text-lg font-semibold text-neutral-900">Выберите направление</h3>
@@ -485,10 +485,22 @@ function HomePage() {
             <p>Никаких поездок и сложных расписаний — встречаемся онлайн там, где вам удобно.</p>
           </div>
           <div className="format-details">
-            <div className="format-item"><span className="format-icon"><MonitorPlay aria-hidden="true" /></span><p><strong>Онлайн, откуда угодно</strong><small>Zoom, Telegram или ваш удобный мессенджер</small></p></div>
-            <div className="format-item"><span className="format-icon"><UsersRound aria-hidden="true" /></span><p><strong>В удобном составе</strong><small>Один на один или мини-группа до 3 человек</small></p></div>
-            <div className="format-item"><span className="format-icon"><Clock3 aria-hidden="true" /></span><p><strong>60–90 минут</strong><small>Подбираем продолжительность под задачу</small></p></div>
-            <div className="format-item"><span className="format-icon"><Languages aria-hidden="true" /></span><p><strong>Знакомство бесплатно</strong><small>Определим уровень, цели и план занятий</small></p></div>
+            <div className="format-item">
+              <span className="format-icon"><MonitorPlay aria-hidden="true" /></span>
+              <p><strong>Онлайн, откуда угодно</strong><small>Zoom, Telegram или ваш удобный мессенджер</small></p>
+            </div>
+            <div className="format-item">
+              <span className="format-icon"><UsersRound aria-hidden="true" /></span>
+              <p><strong>В удобном составе</strong><small>Один на один или мини-группа до 3 человек</small></p>
+            </div>
+            <div className="format-item">
+              <span className="format-icon"><Clock3 aria-hidden="true" /></span>
+              <p><strong>60–90 минут</strong><small>Занятие — 15 €, 15 $ или 15 USDT</small></p>
+            </div>
+            <div className="format-item">
+              <span className="format-icon"><Languages aria-hidden="true" /></span>
+              <p><strong>Знакомство бесплатно</strong><small>Определим уровень, цели и план занятий</small></p>
+            </div>
           </div>
         </div>
       </section>
@@ -519,7 +531,10 @@ function HomePage() {
           <div className="contact-copy">
             <p className="eyebrow"><span className="eyebrow-dot" />Ваш следующий шаг</p>
             <h2>Готовы начать?</h2>
-            <p>Напишите мне — обсудим вашу цель, определим уровень и составим план. Первая встреча-знакомство бесплатна.</p>
+            <p>
+              Занятие стоит <strong>15 €</strong>, <strong>15 $</strong> или <strong>15 USDT</strong>. Первая
+              встреча-знакомство бесплатна: обсудим цель, определим уровень и составим план.
+            </p>
             <Button asChild size="lg" className="contact-cta">
               <a href="https://wa.me/4368181411499" target="_blank" rel="noreferrer">
                 Записаться на пробный урок <ArrowRight aria-hidden="true" />
@@ -527,9 +542,21 @@ function HomePage() {
             </Button>
           </div>
           <div className="contact-links">
-            <a href="https://t.me/+4368181411499" target="_blank" rel="noreferrer"><span className="contact-icon"><MessageCircle aria-hidden="true" /></span><span><small>Telegram</small><strong>+43 681 814 114 99</strong></span><ArrowUpRight aria-hidden="true" /></a>
-            <a href="https://wa.me/4368181411499" target="_blank" rel="noreferrer"><span className="contact-icon"><MessageCircle aria-hidden="true" /></span><span><small>WhatsApp</small><strong>+43 681 814 114 99</strong></span><ArrowUpRight aria-hidden="true" /></a>
-            <a href="mailto:alekseibespechnyi@outlook.com"><span className="contact-icon"><BookOpenText aria-hidden="true" /></span><span><small>Электронная почта</small><strong>alekseibespechnyi@outlook.com</strong></span><ArrowUpRight aria-hidden="true" /></a>
+            <a href="https://t.me/+4368181411499" target="_blank" rel="noreferrer">
+              <span className="contact-icon"><MessageCircle aria-hidden="true" /></span>
+              <span><small>Telegram</small><strong>+43 681 814 114 99</strong></span>
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+            <a href="https://wa.me/4368181411499" target="_blank" rel="noreferrer">
+              <span className="contact-icon"><MessageCircle aria-hidden="true" /></span>
+              <span><small>WhatsApp</small><strong>+43 681 814 114 99</strong></span>
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+            <a href="mailto:alekseibespechnyi@outlook.com">
+              <span className="contact-icon"><BookOpenText aria-hidden="true" /></span>
+              <span><small>Электронная почта</small><strong>alekseibespechnyi@outlook.com</strong></span>
+              <ArrowUpRight aria-hidden="true" />
+            </a>
           </div>
         </div>
         <nav className="section-shell footer-landing-links" aria-label="Занятия для разных целей">
@@ -539,9 +566,14 @@ function HomePage() {
           <Link to="/kitayskiy-yazyk">Основы мандаринского китайского</Link>
         </nav>
         <div className="section-shell footer-bottom">
-          <a className="brand-mark footer-brand" href="#home"><span className="brand-monogram">А.</span><span className="brand-name">Алексей Беспечный</span></a>
+          <a className="brand-mark footer-brand" href="#home">
+            <span className="brand-monogram">А.</span>
+            <span className="brand-name">Алексей Беспечный</span>
+          </a>
           <p>Живые языки, живое общение.</p>
-          <a href="https://www.youtube.com/@sss1de_l/shorts" target="_blank" rel="noreferrer">YouTube <ArrowUpRight aria-hidden="true" /></a>
+          <a href="https://www.youtube.com/@sss1de_l/shorts" target="_blank" rel="noreferrer">
+            YouTube <ArrowUpRight aria-hidden="true" />
+          </a>
         </div>
       </footer>
     </main>
