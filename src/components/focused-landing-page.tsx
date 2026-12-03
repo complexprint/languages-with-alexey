@@ -17,6 +17,15 @@ export interface LandingPoint {
   detail: string;
 }
 
+export interface LandingMediaItem {
+  type: "image" | "video" | "youtube-short";
+  src: string;
+  alt?: string;
+  caption?: string;
+  poster?: string;
+  orientation?: "landscape" | "portrait";
+}
+
 export interface FocusedLandingPageContent {
   eyebrow: string;
   heading: string;
@@ -24,8 +33,12 @@ export interface FocusedLandingPageContent {
   image: string;
   imageAlt: string;
   imageCaption: string;
+  heroOrientation?: "landscape" | "portrait";
   topicsHeading: string;
   topics: LandingPoint[];
+  mediaHeading?: string;
+  mediaEyebrow?: string;
+  media?: LandingMediaItem[];
   reasonsHeading: string;
   reasons: LandingPoint[];
   contactHeading: string;
@@ -47,6 +60,12 @@ const contactOptions = [
 const LESSON_PRICE_LABEL = "15 € · 15 $ · 15 USDT";
 
 export function FocusedLandingPage({ content }: { content: FocusedLandingPageContent }) {
+  const isHeroPortrait =
+    content.heroOrientation === "portrait" ||
+    content.image.includes("school-language-study") ||
+    content.image.includes("mandarin-beginner-study") ||
+    content.image.includes("fun.jpg");
+
   return (
     <main className="focused-landing">
       <header className="focused-header section-shell">
@@ -87,8 +106,36 @@ export function FocusedLandingPage({ content }: { content: FocusedLandingPageCon
             </div>
           </div>
         </div>
-        <figure className="focused-visual">
-          <img src={content.image} alt={content.imageAlt} fetchPriority="high" />
+        <figure
+          className={`focused-visual ${isHeroPortrait ? "focused-visual-portrait" : ""}`}
+          style={
+            isHeroPortrait
+              ? {
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                }
+              : undefined
+          }
+        >
+          <img
+            src={content.image}
+            alt={content.imageAlt}
+            fetchPriority="high"
+            style={
+              isHeroPortrait
+                ? {
+                    aspectRatio: "3 / 4",
+                    width: "auto",
+                    maxWidth: "100%",
+                    maxHeight: "480px",
+                    height: "auto",
+                    objectFit: "cover",
+                    borderRadius: "16px",
+                  }
+                : undefined
+            }
+          />
           <figcaption><span className="status-dot" />{content.imageCaption}</figcaption>
         </figure>
       </section>
@@ -112,6 +159,112 @@ export function FocusedLandingPage({ content }: { content: FocusedLandingPageCon
           </div>
         </div>
       </section>
+
+      {content.media && content.media.length > 0 && (
+        <section className="section-shell py-10 sm:py-14" aria-labelledby="focused-media-heading">
+          <div className="focused-section-heading mb-6">
+            <p className="eyebrow">{content.mediaEyebrow ?? "Из жизни и практики"}</p>
+            <h2 id="focused-media-heading">{content.mediaHeading ?? "Фото и видео с занятий и из среды"}</h2>
+          </div>
+          <div className="grid items-start gap-6 md:grid-cols-2">
+            {content.media.map((item) => {
+              const verticalVideoSources = [
+                "/germany.mp4",
+                "/Chinese_characters.mp4",
+                "/Chinese.mp4",
+              ];
+              const isPortrait =
+                item.orientation === "portrait" ||
+                item.src === "/fun.jpg" ||
+                item.type === "youtube-short" ||
+                (item.type === "video" && verticalVideoSources.includes(item.src));
+
+              return (
+                <figure
+                  key={item.src}
+                  className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xs"
+                >
+                  {item.type === "youtube-short" ? (
+                    <div className="flex justify-center bg-neutral-950 p-3 sm:p-4">
+                      <iframe
+                        src={item.src}
+                        title={item.caption ?? "Видео на YouTube"}
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                        style={{
+                          aspectRatio: "9 / 16",
+                          width: "auto",
+                          maxWidth: "100%",
+                          height: "540px",
+                        }}
+                        className="rounded-xl bg-black"
+                      />
+                    </div>
+                  ) : item.type === "video" ? (
+                    isPortrait ? (
+                      <div className="flex justify-center bg-neutral-950 p-3 sm:p-4">
+                        <video
+                          src={item.src}
+                          poster={item.poster}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          style={{
+                            aspectRatio: "9 / 16",
+                            width: "auto",
+                            maxWidth: "100%",
+                            maxHeight: "540px",
+                          }}
+                          className="rounded-xl bg-black object-contain"
+                        />
+                      </div>
+                    ) : (
+                      <video
+                        src={item.src}
+                        poster={item.poster}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="aspect-video w-full bg-neutral-950 object-cover"
+                      />
+                    )
+                  ) : isPortrait ? (
+                    <div className="flex justify-center bg-neutral-100/70 p-4">
+                      <img
+                        src={item.src}
+                        alt={item.alt ?? ""}
+                        loading="lazy"
+                        style={{
+                          aspectRatio: "3 / 4",
+                          width: "auto",
+                          maxWidth: "100%",
+                          maxHeight: "520px",
+                        }}
+                        className="rounded-xl object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <img
+                      src={item.src}
+                      alt={item.alt ?? ""}
+                      loading="lazy"
+                      className="aspect-video w-full object-cover"
+                    />
+                  )}
+                  {item.caption && (
+                    <figcaption className="flex items-center gap-2 border-t border-black/5 px-4 py-3 text-sm text-neutral-700">
+                      <span className="status-dot" />
+                      <span>{item.caption}</span>
+                    </figcaption>
+                  )}
+                </figure>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <section className="section-shell focused-reasons" aria-labelledby="focused-reasons-heading">
         <div className="focused-section-heading">
