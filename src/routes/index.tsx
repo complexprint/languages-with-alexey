@@ -396,6 +396,18 @@ function HomePage() {
               </article>
             ))}
           </div>
+          <figure className="mt-6 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xs">
+            <img
+              src="/bakalavr.jpg"
+              alt="Алексей во время обучения на бакалавриате в Австрии"
+              loading="lazy"
+              className="max-h-[460px] w-full object-cover"
+            />
+            <figcaption className="flex items-center gap-2 border-t border-black/5 px-4 py-3 text-sm text-neutral-700">
+              <span className="status-dot" />
+              <span>Учёба и защита проектов в Австрии (FH OÖ · Штайр)</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 

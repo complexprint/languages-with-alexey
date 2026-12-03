@@ -33,6 +33,29 @@ const content: FocusedLandingPageContent = {
         "Устойчивые выражения, формальный и неформальный тон, культурные нюансы общения в Германии и Австрии.",
     },
   ],
+  mediaEyebrow: "Живая среда",
+  mediaHeading: "Жизнь, учёба и общение в немецкоязычных странах",
+  media: [
+    {
+      type: "youtube-short",
+      src: "https://www.youtube-nocookie.com/embed/2msa7C7JhMg?rel=0",
+      orientation: "portrait",
+      caption: "Немецкий для переезда в Австрию и Германию: с чего начать",
+    },
+    {
+      type: "youtube-short",
+      src: "https://www.youtube-nocookie.com/embed/823NcAUJnYo?rel=0",
+      orientation: "portrait",
+      caption: "Видео-знакомство: о немецком, учёбе и работе в Австрии",
+    },
+    {
+      type: "image",
+      src: "/fun.jpg",
+      orientation: "portrait",
+      alt: "Неформальное общение и жизнь в немецкоязычной среде",
+      caption: "Язык работает лучше всего в живом общении",
+    },
+  ],
   reasonsHeading: "Почему стоит готовиться со мной",
   reasons: [
     {

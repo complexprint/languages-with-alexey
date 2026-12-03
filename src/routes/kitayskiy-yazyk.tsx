@@ -28,6 +28,22 @@ const content: FocusedLandingPageContent = {
         "Освоим простые фразы для знакомства, путешествий, учёбы, деловых контактов и повседневного общения.",
     },
   ],
+  mediaEyebrow: "Видеопримеры",
+  mediaHeading: "Иероглифы и живая речь на китайском",
+  media: [
+    {
+      type: "youtube-short",
+      src: "https://www.youtube-nocookie.com/embed/VZfzd9bl2wM?rel=0",
+      orientation: "portrait",
+      caption: "С чего начать учить китайский: тоны, иероглифы, первые фразы",
+    },
+    {
+      type: "youtube-short",
+      src: "https://www.youtube-nocookie.com/embed/7oFwZeOBWmU?rel=0",
+      orientation: "portrait",
+      caption: "Хочешь выучить китайский? Первый урок бесплатно",
+    },
+  ],
   reasonsHeading: "Почему удобно начинать со мной",
   reasons: [
     {
