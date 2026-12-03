@@ -14,6 +14,8 @@ import { Route as KitayskiyYazykRouteImport } from './routes/kitayskiy-yazyk'
 import { Route as PereezdVEsRouteImport } from './routes/pereezd-v-es'
 import { Route as ShkolaIVuzRouteImport } from './routes/shkola-i-vuz'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ZachemUchitAngliyskiyINemetskiyRouteImport } from './routes/zachem-uchit-angliyskiy-i-nemetskiy'
+import { Route as ZachemUchitKitayskiyYazykRouteImport } from './routes/zachem-uchit-kitayskiy-yazyk'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +42,18 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ZachemUchitAngliyskiyINemetskiyRoute =
+  ZachemUchitAngliyskiyINemetskiyRouteImport.update({
+    id: '/zachem-uchit-angliyskiy-i-nemetskiy',
+    path: '/zachem-uchit-angliyskiy-i-nemetskiy',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ZachemUchitKitayskiyYazykRoute =
+  ZachemUchitKitayskiyYazykRouteImport.update({
+    id: '/zachem-uchit-kitayskiy-yazyk',
+    path: '/zachem-uchit-kitayskiy-yazyk',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +61,8 @@ export interface FileRoutesByFullPath {
   '/pereezd-v-es': typeof PereezdVEsRoute
   '/shkola-i-vuz': typeof ShkolaIVuzRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/zachem-uchit-angliyskiy-i-nemetskiy': typeof ZachemUchitAngliyskiyINemetskiyRoute
+  '/zachem-uchit-kitayskiy-yazyk': typeof ZachemUchitKitayskiyYazykRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +70,8 @@ export interface FileRoutesByTo {
   '/pereezd-v-es': typeof PereezdVEsRoute
   '/shkola-i-vuz': typeof ShkolaIVuzRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/zachem-uchit-angliyskiy-i-nemetskiy': typeof ZachemUchitAngliyskiyINemetskiyRoute
+  '/zachem-uchit-kitayskiy-yazyk': typeof ZachemUchitKitayskiyYazykRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,6 +80,8 @@ export interface FileRoutesById {
   '/pereezd-v-es': typeof PereezdVEsRoute
   '/shkola-i-vuz': typeof ShkolaIVuzRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/zachem-uchit-angliyskiy-i-nemetskiy': typeof ZachemUchitAngliyskiyINemetskiyRoute
+  '/zachem-uchit-kitayskiy-yazyk': typeof ZachemUchitKitayskiyYazykRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -71,6 +91,8 @@ export interface FileRouteTypes {
     | '/pereezd-v-es'
     | '/shkola-i-vuz'
     | '/sitemap.xml'
+    | '/zachem-uchit-angliyskiy-i-nemetskiy'
+    | '/zachem-uchit-kitayskiy-yazyk'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -78,6 +100,8 @@ export interface FileRouteTypes {
     | '/pereezd-v-es'
     | '/shkola-i-vuz'
     | '/sitemap.xml'
+    | '/zachem-uchit-angliyskiy-i-nemetskiy'
+    | '/zachem-uchit-kitayskiy-yazyk'
   id:
     | '__root__'
     | '/'
@@ -85,6 +109,8 @@ export interface FileRouteTypes {
     | '/pereezd-v-es'
     | '/shkola-i-vuz'
     | '/sitemap.xml'
+    | '/zachem-uchit-angliyskiy-i-nemetskiy'
+    | '/zachem-uchit-kitayskiy-yazyk'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -93,6 +119,8 @@ export interface RootRouteChildren {
   PereezdVEsRoute: typeof PereezdVEsRoute
   ShkolaIVuzRoute: typeof ShkolaIVuzRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ZachemUchitAngliyskiyINemetskiyRoute: typeof ZachemUchitAngliyskiyINemetskiyRoute
+  ZachemUchitKitayskiyYazykRoute: typeof ZachemUchitKitayskiyYazykRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -132,6 +160,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/zachem-uchit-angliyskiy-i-nemetskiy': {
+      id: '/zachem-uchit-angliyskiy-i-nemetskiy'
+      path: '/zachem-uchit-angliyskiy-i-nemetskiy'
+      fullPath: '/zachem-uchit-angliyskiy-i-nemetskiy'
+      preLoaderRoute: typeof ZachemUchitAngliyskiyINemetskiyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/zachem-uchit-kitayskiy-yazyk': {
+      id: '/zachem-uchit-kitayskiy-yazyk'
+      path: '/zachem-uchit-kitayskiy-yazyk'
+      fullPath: '/zachem-uchit-kitayskiy-yazyk'
+      preLoaderRoute: typeof ZachemUchitKitayskiyYazykRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -141,6 +183,8 @@ const rootRouteChildren: RootRouteChildren = {
   PereezdVEsRoute: PereezdVEsRoute,
   ShkolaIVuzRoute: ShkolaIVuzRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ZachemUchitAngliyskiyINemetskiyRoute: ZachemUchitAngliyskiyINemetskiyRoute,
+  ZachemUchitKitayskiyYazykRoute: ZachemUchitKitayskiyYazykRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

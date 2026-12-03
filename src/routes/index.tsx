@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { ArticleTeaserSection, editorialArticles } from "@/components/article-links";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -466,6 +467,8 @@ function HomePage() {
         </div>
       </section>
 
+      <ArticleTeaserSection />
+
       <section className="approach-section section-shell">
         <div className="approach-photo">
           <img src="/aleksei-speaking.jpg" alt="Алексей на международном мероприятии в Австрии" loading="lazy" />
@@ -576,6 +579,12 @@ function HomePage() {
           <Link to="/shkola-i-vuz">Немецкий и английский для школы и вуза</Link>
           <Link to="/pereezd-v-es">Немецкий для переезда в ЕС</Link>
           <Link to="/kitayskiy-yazyk">Основы мандаринского китайского</Link>
+        </nav>
+        <nav className="section-shell footer-articles-links" aria-label="Статьи о языках">
+          <p>Статьи</p>
+          {editorialArticles.map((article) => (
+            <Link key={article.to} to={article.to}>{article.label}</Link>
+          ))}
         </nav>
         <div className="section-shell footer-bottom">
           <a className="brand-mark footer-brand" href="#home">

@@ -7,7 +7,14 @@ import { routeTree } from "@/routeTree.gen";
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
 describe("App routing", () => {
-  it.each(["/", "/shkola-i-vuz", "/pereezd-v-es", "/kitayskiy-yazyk"])(
+  it.each([
+    "/",
+    "/shkola-i-vuz",
+    "/pereezd-v-es",
+    "/kitayskiy-yazyk",
+    "/zachem-uchit-angliyskiy-i-nemetskiy",
+    "/zachem-uchit-kitayskiy-yazyk",
+  ])(
     "matches a page for %s instead of falling back to not found",
     (path) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });

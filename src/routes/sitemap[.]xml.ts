@@ -14,6 +14,12 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
   <url>
     <loc>https://alexey-deutsch.ru/kitayskiy-yazyk</loc>
   </url>
+  <url>
+    <loc>https://alexey-deutsch.ru/zachem-uchit-angliyskiy-i-nemetskiy</loc>
+  </url>
+  <url>
+    <loc>https://alexey-deutsch.ru/zachem-uchit-kitayskiy-yazyk</loc>
+  </url>
 </urlset>`;
 
 export const Route = createFileRoute("/sitemap.xml")({

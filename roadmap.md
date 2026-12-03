@@ -7,3 +7,8 @@
 - [x] Add school/university, EU relocation, and Mandarin beginner routes with dedicated metadata.
 - [x] Add local thematic images, shared lesson/contact information, and links between the homepage and all landing pages.
 - [x] Include the routes in the sitemap and verify desktop/mobile rendering and route tests.
+
+## Editorial articles
+- [x] Add the English-and-German and Mandarin articles as crawlable pages using the supplied Markdown copy and matching photos.
+- [x] Link both articles from relevant site navigation and add them to the sitemap.
+- [x] Add page-specific metadata and verify route matching, content, and image loading.
