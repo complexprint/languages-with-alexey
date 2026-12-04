@@ -35,3 +35,4 @@ use the editor.
 - Keep TanStack file-based route modules under `src/routes/` with filenames matching their route IDs, so generated routing types and server endpoints stay in sync.
 - Keep the tutor's homepage as the anchor-linked profile; publish audience-specific landing pages as separate routes with their own metadata, local imagery, shared contact CTA, cross-links, and sitemap entries so each search intent has a crawlable destination.
 - Store long-form article copy as Markdown in `src/content/articles` and render it through the shared article page component so editorial text remains editable and consistently formatted.
+- Initialize site-wide analytics in the root shell and explicitly report client-side route changes, because TanStack navigation does not reload the document.

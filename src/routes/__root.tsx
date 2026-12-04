@@ -6,12 +6,23 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+
+type YandexCommand = (...args: unknown[]) => void;
+
+const yandexMetrikaScript = `(function(m,e,t,r,i,k,a){
+    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j=0; j<document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114487030', 'ym');
+ym(114487030, 'init', {ssr:true, clickmap:true, ecommerce:"dataLayer", referrer:document.referrer, url:location.href, accurateTrackBounce:true, trackLinks:true});`;
 
 function NotFoundComponent() {
   return (
@@ -113,6 +124,16 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <script dangerouslySetInnerHTML={{ __html: yandexMetrikaScript }} />
+        <noscript>
+          <div>
+            <img
+              src="https://mc.yandex.ru/watch/114487030"
+              style={{ position: "absolute", left: "-9999px" }}
+              alt=""
+            />
+          </div>
+        </noscript>
         <Scripts />
       </body>
     </html>
@@ -121,6 +142,15 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const currentUrl = useRouterState({ select: (state) => state.location.href });
+  const previousUrl = useRef(currentUrl);
+
+  useEffect(() => {
+    if (previousUrl.current === currentUrl) return;
+    previousUrl.current = currentUrl;
+    const ym = (window as Window & { ym?: YandexCommand }).ym;
+    ym?.(114487030, "hit", window.location.href);
+  }, [currentUrl]);
 
   return (
     <QueryClientProvider client={queryClient}>

@@ -12,3 +12,7 @@
 - [x] Add the English-and-German and Mandarin articles as crawlable pages using the supplied Markdown copy and matching photos.
 - [x] Link both articles from relevant site navigation and add them to the sitemap.
 - [x] Add page-specific metadata and verify route matching, content, and image loading.
+
+## Yandex Metrika
+- [x] Add the global counter with its no-script fallback and track client-side page changes.
+- [x] Verify the counter markup and route tracking behavior in the running site.
