@@ -16,3 +16,6 @@
 ## Yandex Metrika
 - [x] Add the global counter with its no-script fallback and track client-side page changes.
 - [x] Verify the counter markup and route tracking behavior in the running site.
+
+## Mobile article links
+- [x] Improve the two article links on phone-sized screens and verify the mobile layout.
