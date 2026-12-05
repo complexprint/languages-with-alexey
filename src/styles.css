@@ -641,6 +641,30 @@
   flex: 0 0 auto;
 }
 
+.focused-video-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+
+.focused-video-caption {
+  display: flex;
+  width: min(100%, 340px);
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.focused-video-caption .status-dot {
+  flex: 0 0 auto;
+  margin: 4px 0 0;
+}
+
 .focused-topics-band {
   padding-block: 76px;
   background: var(--paper-dark);

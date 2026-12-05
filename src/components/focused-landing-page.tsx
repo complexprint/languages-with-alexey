@@ -186,10 +186,14 @@ export function FocusedLandingPage({ content }: { content: FocusedLandingPageCon
               return (
                 <figure
                   key={item.src}
-                  className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xs"
+                  className={
+                    item.type === "youtube-short"
+                      ? "focused-video-item"
+                      : "overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xs"
+                  }
                 >
                   {item.type === "youtube-short" ? (
-                    <div className="flex justify-center bg-neutral-950 p-3 sm:p-4">
+                    <div className="video-preview">
                       <iframe
                         src={item.src}
                         title={item.caption ?? "Видео на YouTube"}
@@ -197,13 +201,6 @@ export function FocusedLandingPage({ content }: { content: FocusedLandingPageCon
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerPolicy="strict-origin-when-cross-origin"
                         allowFullScreen
-                        style={{
-                          aspectRatio: "9 / 16",
-                          width: "auto",
-                          maxWidth: "100%",
-                          height: "540px",
-                        }}
-                        className="rounded-xl bg-black"
                       />
                     </div>
                   ) : item.type === "video" ? (
@@ -258,7 +255,13 @@ export function FocusedLandingPage({ content }: { content: FocusedLandingPageCon
                     />
                   )}
                   {item.caption && (
-                    <figcaption className="flex items-center gap-2 border-t border-black/5 px-4 py-3 text-sm text-neutral-700">
+                    <figcaption
+                      className={
+                        item.type === "youtube-short"
+                          ? "focused-video-caption"
+                          : "flex items-center gap-2 border-t border-black/5 px-4 py-3 text-sm text-neutral-700"
+                      }
+                    >
                       <span className="status-dot" />
                       <span>{item.caption}</span>
                     </figcaption>

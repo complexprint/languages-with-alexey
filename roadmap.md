@@ -19,3 +19,8 @@
 
 ## Mobile article links
 - [x] Improve the two article links on phone-sized screens and verify the mobile layout.
+
+## Article destination and landing-page videos
+- [x] Update the English-and-German article's registration address to alexey-deutsch.ru.
+- [x] Match the EU relocation and Mandarin video frames to the homepage's vertical player.
+- [x] Verify both pages on mobile and desktop and run the relevant route test.
