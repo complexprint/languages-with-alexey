@@ -24,3 +24,9 @@
 - [x] Update the English-and-German article's registration address to alexey-deutsch.ru.
 - [x] Match the EU relocation and Mandarin video frames to the homepage's vertical player.
 - [x] Verify both pages on mobile and desktop and run the relevant route test.
+
+## Homepage content and SEO refresh
+- [ ] Apply the supplied homepage copy, pricing, CTA, footer, and SEO updates; skip reviews and results.
+- [ ] Add the requested FAQ using only confirmed facts.
+- [ ] Add the privacy-policy footer link when its URL or document is supplied.
+- [ ] Verify desktop/mobile rendering, price consistency, metadata, and routing tests.
