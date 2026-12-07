@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   BookOpenText,
@@ -19,32 +18,69 @@ import {
 import { Button } from "@/components/ui/button";
 import { ArticleTeaserSection, editorialArticles } from "@/components/article-links";
 
+const faqItems = [
+  {
+    "question": "Сколько длится и сколько стоит занятие?",
+    "answer": "60 или 90 минут на ваш выбор: 15 € за 60 минут или 22 € за 90 минут."
+  },
+  {
+    "question": "Как проходит бесплатное знакомство?",
+    "answer": "Первая встреча-знакомство бесплатна: определим ваш уровень, обсудим цели и составим план занятий."
+  },
+  {
+    "question": "Можно ли оплатить в рублях или USDT?",
+    "answer": "Да, оплата в рублях или USDT по курсу — уточняйте на знакомстве."
+  },
+  {
+    "question": "К каким экзаменам вы готовите?",
+    "answer": "По немецкому — TestDaF, ÖSD, Goethe-Zertifikat, DSH и telc Deutsch. По английскому — IELTS и TOEFL, по китайскому — HSK 1–3."
+  },
+  {
+    "question": "Как проходит онлайн-занятие?",
+    "answer": "В Zoom, Telegram или другом удобном мессенджере. Один на один или в мини-группе до 3 человек."
+  },
+  {
+    "question": "Подойдут ли занятия, если я начинаю с нуля?",
+    "answer": "Да. Я объясняю по-русски, поэтому начать можно с нуля: на знакомстве определим уровень и подберём комфортный темп."
+  },
+  {
+    "question": "В каком часовом поясе вы работаете?",
+    "answer": "Я живу в Австрии (CET/CEST) и работаю с учениками из России, Казахстана, Европы и СНГ — подстроюсь под ваш часовой пояс."
+  }
+];
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Алексей Беспечный — немецкий, английский и китайский онлайн" },
+      { title: "Репетитор по немецкому онлайн — Алексей Беспечный" },
       {
         name: "description",
         content:
-          "Живой немецкий из Австрии и занятия по английскому и мандаринскому китайскому. Объясняю по-русски. Первое знакомство бесплатно.",
+          "Немецкий онлайн с преподавателем из Австрии (C2). Подготовка к TestDaF, ÖSD, Goethe и DSH, переезд в Германию и Австрию, разговорная практика. Объясняю по-русски. Первое знакомство бесплатно.",
       },
-      { property: "og:title", content: "Алексей Беспечный — языки, на которых говорят" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "author", content: "Алексей Беспечный" },
+      { name: "theme-color", content: "#0f172a" },
+      { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Алексей Беспечный — Живой немецкий" },
+      { property: "og:locale", content: "ru_RU" },
+      { property: "og:url", content: "https://alexey-deutsch.ru/" },
+      { property: "og:title", content: "Репетитор по немецкому онлайн — живой язык из Австрии" },
       {
         property: "og:description",
         content:
-          "Немецкий с опытом жизни в Австрии, английский и мандаринский китайский. Онлайн, с объяснениями по-русски.",
+          "Немецкий с опытом жизни в Австрии. Подготовка к TestDaF, ÖSD, Goethe, DSH. Переезд, экзамены, свободная речь. Объясняю по-русски. Первое знакомство бесплатно.",
       },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://alexey-deutsch.ru/" },
-      {
-        property: "og:image",
-        content: "https://alexey-deutsch.ru/aleksei-portrait.jpeg",
-      },
+      { property: "og:image", content: "https://alexey-deutsch.ru/aleksei-portrait.jpeg" },
+      { property: "og:image:alt", content: "Алексей Беспечный — преподаватель немецкого, Австрия" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Репетитор по немецкому онлайн — живой язык из Австрии" },
       {
-        name: "twitter:image",
-        content: "https://alexey-deutsch.ru/aleksei-portrait.jpeg",
+        name: "twitter:description",
+        content:
+          "Немецкий с опытом жизни в Австрии. TestDaF, ÖSD, Goethe, переезд. Объясняю по-русски. Первое знакомство бесплатно.",
       },
+      { name: "twitter:image", content: "https://alexey-deutsch.ru/aleksei-portrait.jpeg" },
     ],
     links: [{ rel: "canonical", href: "https://alexey-deutsch.ru/" }],
     scripts: [
@@ -54,13 +90,53 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "Person",
           name: "Алексей Беспечный",
-          jobTitle: "Преподаватель иностранных языков",
+          jobTitle: "Преподаватель немецкого языка",
+          description:
+            "Репетитор по немецкому онлайн из Австрии. Подготовка к TestDaF, ÖSD, Goethe, DSH. Немецкий C2.",
           url: "https://alexey-deutsch.ru/",
+          image: "https://alexey-deutsch.ru/aleksei-portrait.jpeg",
+          email: "mailto:alekseibespechnyi@outlook.com",
           sameAs: [
             "https://www.youtube.com/@sss1de_l/shorts",
             "https://t.me/+4368181411499",
           ],
           knowsLanguage: ["ru", "de", "en", "zh"],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          serviceType: "Репетитор по немецкому языку онлайн",
+          provider: {
+            "@type": "Person",
+            name: "Алексей Беспечный",
+            url: "https://alexey-deutsch.ru/",
+          },
+          areaServed: ["RU", "KZ", "UA", "BY", "DE", "AT"],
+          description:
+            "Подготовка к TestDaF, ÖSD, Goethe-Zertifikat и DSH, разговорный немецкий, немецкий для переезда в Германию и Австрию.",
+          offers: {
+            "@type": "Offer",
+            price: "15",
+            priceCurrency: "EUR",
+            url: "https://alexey-deutsch.ru/",
+            description: "Занятие 60 минут. Первое знакомство — бесплатно.",
+            availability: "https://schema.org/InStock",
+          },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqItems.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: { "@type": "Answer", text: item.answer },
+          })),
         }),
       },
     ],
@@ -73,19 +149,19 @@ const directionRoutes = [
     to: "/shkola-i-vuz" as const,
     icon: GraduationCap,
     title: "Немецкий и английский для школы и вуза",
-    hint: "Домашка, контрольные, логика без зубрёжки",
+    hint: "Домашка, контрольные, подготовка к Goethe и IELTS. Логика вместо зубрёжки.",
   },
   {
     to: "/pereezd-v-es" as const,
     icon: PlaneTakeoff,
-    title: "Немецкий для переезда в ЕС",
-    hint: "Учёба, работа и адаптация в Европе",
+    title: "Немецкий для переезда в Германию и Австрию",
+    hint: "Подготовка к TestDaF, ÖSD и DSH, адаптация к местной речи, собеседование и быт.",
   },
   {
     to: "/kitayskiy-yazyk" as const,
     icon: Sparkles,
     title: "Основы мандаринского китайского",
-    hint: "Пиньинь, тоны и старт с нуля",
+    hint: "Пиньинь, тоны, иероглифы, HSK 1–3. Старт с нуля.",
   },
 ];
 
@@ -96,31 +172,20 @@ const benefits = [
       "Уже на уроках вы слышите живую речь: темп, акценты, обороты и сленг. Приехав в Германию, Австрию или Швейцарию, вы понимаете людей, а не удивляетесь, что в жизни всё звучит иначе.",
   },
   {
-    lead: "Немецкий не из учебника.",
-    detail:
-      "Более восьми лет живой языковой среды — я знаю, как люди говорят на самом деле, а не только как написано в грамматике.",
+    lead: "Объясняю по-русски — понятно с первого урока.",
+    detail: "Разбираем логику языка, а не зубрим правила на чужом языке.",
   },
   {
-    lead: "Объясняю по-русски.",
+    lead: "Программа под вашу цель: экзамен, переезд, работа.",
     detail:
-      "Понятно с первого урока: разбираем логику языка, а не зубрим правила на чужом языке.",
-  },
-  {
-    lead: "Живой опыт.",
-    detail:
-      "Живу в Австрии с 2018 года, учился на английском и провёл полгода на Тайване. Знаю, как язык звучит в жизни.",
+      "Под каждую задачу подбираю план и материалы — от подготовки к TestDaF, ÖSD и Goethe до разговорного немецкого для работы.",
   },
   {
     lead: "Практика с первых минут.",
     detail: "Сразу говорим, а не повторяем фразы за учебником. Язык учится в разговоре.",
   },
   {
-    lead: "Программа под вашу цель.",
-    detail:
-      "Экзамен, переезд, работа или путешествие — под каждую задачу подбираю план и материалы.",
-  },
-  {
-    lead: "Никакого страха ошибок.",
+    lead: "Без страха ошибок.",
     detail:
       "Ошибаться нормально и необходимо: говорим, исправляемся и говорим лучше — без осуждения и давления.",
   },
@@ -257,38 +322,40 @@ function HomePage() {
           <a href="#about">Обо мне</a>
           <a href="#lessons">Направления</a>
           <a href="#format">Формат занятий</a>
+          <a href="#faq">Вопросы</a>
           <a href="#contact">Контакты</a>
         </nav>
         <Button asChild size="sm" className="header-cta">
           <a href="https://wa.me/4368181411499" target="_blank" rel="noreferrer">
-            <MessageCircle aria-hidden="true" /> Написать
+            <MessageCircle aria-hidden="true" /> Записаться
           </a>
         </Button>
       </header>
 
       <section id="home" className="hero-section">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="eyebrow-dot" />Языки, на которых говорят</p>
-          <h1>
+          <h1 className="hero-seo-title"><span className="eyebrow-dot" />Репетитор по немецкому онлайн — живой язык из Австрии</h1>
+          <p className="hero-title">
             Немецкий почти
             <br />
             как с носителем.
             <br />
             <span>Объясняю по-русски.</span>
-          </h1>
-          <p className="hero-description">
-            Меня зовут Алексей. Уже больше восьми лет я живу в Австрии и каждый день говорю по-немецки —
-            так, как говорят на работе, в университете и за чашкой кофе.
           </p>
-          <p className="hero-secondary">А ещё преподаю английский и мандаринский китайский.</p>
+          <p className="hero-description">
+            Меня зовут Алексей. Больше восьми лет живу в Австрии и каждый день говорю по-немецки — на
+            работе, в университете и за чашкой кофе. Помогаю заговорить свободно, сдать TestDaF, ÖSD и
+            Goethe, подготовиться к переезду в Германию и Австрию. Объясняю по-русски — понятно с первого урока.
+          </p>
+          <p className="hero-secondary">А ещё преподаю английский (IELTS, TOEFL) и китайский (HSK 1–3).</p>
           <div className="hero-actions">
             <Button asChild size="lg" className="primary-cta">
               <a href="#contact">
-                Записаться на первый урок <ArrowRight aria-hidden="true" />
+                Записаться на бесплатное знакомство <ArrowRight aria-hidden="true" />
               </a>
             </Button>
-            <a className="quiet-link" href="#lessons">
-              Выбрать язык <ArrowDown aria-hidden="true" />
+            <a className="quiet-link" href="https://www.youtube.com/shorts/823NcAUJnYo" target="_blank" rel="noreferrer">
+              Смотреть видео-знакомство <ArrowUpRight aria-hidden="true" />
             </a>
           </div>
           <div className="hero-proof">
@@ -301,10 +368,10 @@ function HomePage() {
           </div>
         </div>
         <div className="hero-image-wrap">
-          <img className="hero-image" src="/aleksei-portrait.jpeg" alt="Алексей Беспечный, преподаватель языков" />
+          <img className="hero-image" src="/aleksei-portrait.jpeg" alt="Алексей Беспечный — репетитор по немецкому онлайн, Австрия" />
           <div className="image-caption">
             <span className="caption-marker"><Globe2 aria-hidden="true" /></span>
-            <span><strong>Австрия</strong><small>дом и немецкая среда с 2018 года</small></span>
+            <span><strong>Австрия</strong><small>с 2018 года</small></span>
           </div>
           <div className="image-sticker" aria-label="Три языка: немецкий, английский, китайский">
             <span>DE</span><i>·</i><span>EN</span><i>·</i><span>中文</span>
@@ -313,10 +380,10 @@ function HomePage() {
       </section>
 
       <div className="fact-ribbon" aria-label="Квалификация и формат">
-        <div><strong>8+</strong><span>лет в Австрии</span></div>
+        <div><strong>8+</strong><span>лет в среде</span></div>
         <div><strong>C2</strong><span>немецкий</span></div>
-        <div><strong>15 €</strong><span>или 1500р / 15 USDT</span></div>
-        <div className="ribbon-note"><span className="status-dot" />Первое знакомство — бесплатно</div>
+        <div><strong>15 €</strong><span>/ 60 мин</span></div>
+        <div className="ribbon-note"><span className="status-dot" />Знакомство — бесплатно</div>
       </div>
 
       <DirectionQuickBar />
@@ -330,6 +397,10 @@ function HomePage() {
               Вы годами учили немецкий в России, Казахстане или Украине, сдавали тесты и читали тексты —
               а потом приезжаете в Германию, Австрию или Швейцарию и почти ничего не понимаете. Это не
               ваша вина: так проявляется разрыв между языком по программе и тем, как люди говорят в жизни.
+            </p>
+            <p className="reality-example">
+              Учебник: <em>«Wie geht es Ihnen?»</em> → В жизни: <em>«Na, wie geht's?»</em> — а в Австрии
+              часто <em>«Wie geht's da?»</em>
             </p>
           </div>
           <div className="reality-columns">
@@ -372,6 +443,7 @@ function HomePage() {
           <p className="about-lead">Немецкий — мой главный язык наряду с русским. Я учусь, работаю и каждый день общаюсь на нём в Австрии.</p>
           <p>За эти годы я собрал не только слова, но и контекст: устойчивые выражения, интонации, культуру общения, разницу между тем, что грамматически верно, и тем, что звучит по-настоящему естественно.</p>
           <p>Русский — мой родной язык. Поэтому я объясняю сложную грамматику понятной логикой, а не предлагаю просто запоминать правила.</p>
+          <p>Я преподаю, потому что сам приехал в Австрию с хорошим учебным немецким — и месяцами ловил себя на том, что не понимаю окружающих. Не хочу, чтобы вы это повторяли.</p>
           <div className="level-row">
             <span><b>🇩🇪</b> Немецкий · C2</span>
             <span><b>🇬🇧</b> Английский · C1</span>
@@ -430,8 +502,8 @@ function HomePage() {
                 <p className="language-subtitle">{subject.subtitle}</p>
                 <p className="language-description">{subject.description}</p>
                 <div className="language-note"><Check aria-hidden="true" />{subject.note}</div>
-                <a className="language-link" href="#contact" aria-label={`Записаться на занятие по направлению «${subject.name}»`}>
-                  Обсудить занятия <ArrowUpRight aria-hidden="true" />
+                <a className="language-link" href="#contact" aria-label={`Записаться на бесплатное знакомство по направлению «${subject.name}»`}>
+                  Записаться на бесплатное знакомство <ArrowUpRight aria-hidden="true" />
                 </a>
               </article>
             ))}
@@ -497,7 +569,7 @@ function HomePage() {
           <div className="format-heading">
             <p className="eyebrow">Просто начать</p>
             <h2>Подстроимся<br /><span>под вашу жизнь.</span></h2>
-            <p>Никаких поездок и сложных расписаний — встречаемся онлайн там, где вам удобно.</p>
+            <p>Никаких поездок и сложных расписаний — встречаемся онлайн там, где вам удобно. Работаю с учениками из России, Казахстана, Европы и СНГ — подстроюсь под ваш часовой пояс.</p>
           </div>
           <div className="format-details">
             <div className="format-item">
@@ -510,11 +582,11 @@ function HomePage() {
             </div>
             <div className="format-item">
               <span className="format-icon"><Clock3 aria-hidden="true" /></span>
-              <p><strong>60–90 минут</strong><small>Занятие — 15 €, 15 $ или 15 USDT</small></p>
+              <p><strong>60 или 90 минут</strong><small>15 € / 60 мин · 22 € / 90 мин</small></p>
             </div>
             <div className="format-item">
               <span className="format-icon"><Languages aria-hidden="true" /></span>
-              <p><strong>Знакомство бесплатно</strong><small>Определим уровень, цели и план занятий</small></p>
+              <p><strong>Знакомство бесплатно</strong><small>Определение уровня, целей и плана</small></p>
             </div>
           </div>
         </div>
@@ -523,8 +595,8 @@ function HomePage() {
       <section className="video-section section-shell" aria-label="Видео Алексея">
         <div className="video-copy">
           <p className="eyebrow">Говорим как есть</p>
-          <h2>Можно просто<br /><span>послушать.</span></h2>
-          <p>Посмотрите короткое видео или загляните в другие ролики — знакомиться можно в своём темпе.</p>
+          <h2>Посмотрите, как я<br /><span>говорю по-немецки.</span></h2>
+          <p>Короткое видео — познакомимся в вашем темпе.</p>
           <a className="text-action" href="https://www.youtube.com/@sss1de_l/shorts" target="_blank" rel="noreferrer">
             Все видео на YouTube <ArrowUpRight aria-hidden="true" />
           </a>
@@ -541,18 +613,33 @@ function HomePage() {
         </div>
       </section>
 
+      <section id="faq" className="faq-section section-shell" aria-labelledby="faq-heading">
+        <div className="faq-heading">
+          <p className="eyebrow">Вопросы</p>
+          <h2 id="faq-heading">Частые<br /><span>вопросы.</span></h2>
+        </div>
+        <div className="faq-list">
+          {faqItems.map((item) => (
+            <details className="faq-item" key={item.question}>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       <footer id="contact" className="contact-section">
         <div className="section-shell contact-inner">
           <div className="contact-copy">
             <p className="eyebrow"><span className="eyebrow-dot" />Ваш следующий шаг</p>
-            <h2>Готовы начать?</h2>
+            <h2>Готовы заговорить по-немецки?</h2>
             <p>
-              Занятие стоит <strong>15 €</strong>, <strong>15 $</strong> или <strong>15 USDT</strong>. Первая
-              встреча-знакомство бесплатна: обсудим цель, определим уровень и составим план.
+              <strong>15 € / 60 мин · 22 € / 90 мин.</strong> Первая встреча-знакомство — бесплатно: обсудим
+              цель, определим уровень и составим план.
             </p>
             <Button asChild size="lg" className="contact-cta">
               <a href="https://wa.me/4368181411499" target="_blank" rel="noreferrer">
-                Записаться на пробный урок <ArrowRight aria-hidden="true" />
+                Записаться на бесплатное знакомство <ArrowRight aria-hidden="true" />
               </a>
             </Button>
           </div>
@@ -591,7 +678,7 @@ function HomePage() {
             <span className="brand-monogram">А.</span>
             <span className="brand-name">Алексей Беспечный</span>
           </a>
-          <p>Живые языки, живое общение.</p>
+          <p>Австрия, CET/CEST · работаю с учениками по всему миру</p>
           <a href="https://www.youtube.com/@sss1de_l/shorts" target="_blank" rel="noreferrer">
             YouTube <ArrowUpRight aria-hidden="true" />
           </a>

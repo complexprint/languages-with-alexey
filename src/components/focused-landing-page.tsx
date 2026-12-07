@@ -58,7 +58,7 @@ const contactOptions = [
   { href: "mailto:alekseibespechnyi@outlook.com", label: "Email", icon: ArrowUpRight },
 ];
 
-const LESSON_PRICE_LABEL = "15 € · 15 $ · 15 USDT";
+const LESSON_PRICE_LABEL = "15 € / 60 мин";
 
 export function FocusedLandingPage({ content }: { content: FocusedLandingPageContent }) {
   const isHeroPortrait =
@@ -85,7 +85,7 @@ export function FocusedLandingPage({ content }: { content: FocusedLandingPageCon
         </nav>
         <Button asChild size="sm" className="header-cta">
           <a href="https://wa.me/4368181411499" target="_blank" rel="noreferrer">
-            <MessageCircle aria-hidden="true" /> Написать
+            <MessageCircle aria-hidden="true" /> Записаться
           </a>
         </Button>
       </header>
@@ -98,7 +98,7 @@ export function FocusedLandingPage({ content }: { content: FocusedLandingPageCon
           <div className="focused-hero-actions">
             <Button asChild size="lg" className="primary-cta">
               <a href="#landing-contact">
-                Записаться на бесплатную встречу <ArrowRight aria-hidden="true" />
+                Записаться на бесплатное знакомство <ArrowRight aria-hidden="true" />
               </a>
             </Button>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
@@ -298,11 +298,11 @@ export function FocusedLandingPage({ content }: { content: FocusedLandingPageCon
             <h2 id="focused-contact-heading">{content.contactHeading}</h2>
             <p>{content.contactText}</p>
             <p className="mt-2 text-sm font-medium text-neutral-900">
-              Стоимость занятия: <strong>15 €</strong>, <strong>15 $</strong> или <strong>15 USDT</strong>. Первая встреча-знакомство — бесплатно.
+              Стоимость занятия: <strong>15 € / 60 мин · 22 € / 90 мин</strong>. Первая встреча-знакомство — бесплатно.
             </p>
             <Button asChild size="lg" className="focused-contact-cta">
               <a href="https://wa.me/4368181411499" target="_blank" rel="noreferrer">
-                Записаться на пробный урок <ArrowRight aria-hidden="true" />
+                Записаться на бесплатное знакомство <ArrowRight aria-hidden="true" />
               </a>
             </Button>
             <div className="focused-contact-links" aria-label="Контакты Алексея">
@@ -328,7 +328,7 @@ export function FocusedLandingPage({ content }: { content: FocusedLandingPageCon
             </div>
             <div className="focused-format-item">
               <span><Clock3 aria-hidden="true" /></span>
-              <p><strong>60–90 минут · {LESSON_PRICE_LABEL}</strong><small>Продолжительность подбираем под задачу</small></p>
+              <p><strong>15 € / 60 мин · 22 € / 90 мин</strong><small>Продолжительность подбираем под задачу</small></p>
             </div>
             <div className="focused-format-item">
               <span><Check aria-hidden="true" /></span>

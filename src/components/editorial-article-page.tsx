@@ -145,7 +145,7 @@ export function EditorialArticlePage({
           <div className="editorial-contact-actions">
             <Button asChild size="lg" className="article-contact-button">
               <a href="https://wa.me/4368181411499" target="_blank" rel="noreferrer">
-                Написать Алексею <ArrowRight aria-hidden="true" />
+                Записаться на бесплатное знакомство <ArrowRight aria-hidden="true" />
               </a>
             </Button>
             <a href="https://t.me/+4368181411499" target="_blank" rel="noreferrer">

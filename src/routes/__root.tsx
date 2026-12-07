@@ -94,12 +94,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Алексей Беспечный — занятия по языкам" },
       { name: "description", content: "Немецкий, английский и мандаринский онлайн." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Алексей Беспечный" },
       { property: "og:title", content: "Алексей Беспечный — занятия по языкам" },
       { property: "og:description", content: "Немецкий, английский и мандаринский онлайн." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
