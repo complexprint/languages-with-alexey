@@ -1383,3 +1383,116 @@
   .faq-section { grid-template-columns: 1fr; gap: 20px; padding-block: 48px; }
   .faq-item summary { font-size: 14px; }
 }
+
+/* ===== Рубрика «Заметки о языках» ===== */
+.note-hero { display: grid; gap: 28px; padding-block: 44px 20px; }
+.note-hero--portrait { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: center; gap: 48px; }
+.note-hero-copy h1 { max-width: 860px; margin: 0; color: var(--ink); font-family: var(--font-display); font-size: 44px; font-weight: 600; line-height: 1.18; }
+.note-hero-copy > .eyebrow { margin-bottom: 13px; }
+.note-breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; color: var(--muted-foreground); font-size: 12px; }
+.note-breadcrumbs a { color: var(--muted-foreground); text-decoration: none; }
+.note-breadcrumbs a:hover { color: var(--green); }
+.note-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; color: var(--green-deep); font-size: 12px; font-weight: 600; }
+.note-hero .editorial-byline { margin-bottom: 0; }
+
+.note-figure { margin: 0; }
+.note-figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.note-figure figcaption { margin-top: 9px; color: var(--muted-foreground); font-size: 12px; line-height: 1.6; }
+.note-figure--landscape img { aspect-ratio: 16 / 9; object-fit: cover; }
+.note-figure--portrait.note-figure--cover img { aspect-ratio: 4 / 5; object-fit: cover; }
+.note-figure--wide img { border: 1px solid var(--muted-line); }
+.note-prose .note-figure { margin-block: 28px 32px; }
+.note-prose .note-figure--portrait { max-width: 460px; margin-inline: auto; }
+.note-prose .note-figure--portrait img { max-height: 640px; object-fit: contain; background: var(--card); }
+
+.note-short-answer { margin: 8px 0 8px; padding: 20px 22px; border-left: 3px solid var(--green); border-radius: 0 6px 6px 0; background: var(--card); }
+.note-short-answer-label { margin: 0 0 6px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+.note-short-answer p:last-child { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.75; }
+
+.note-prose a { color: var(--green-deep); text-decoration: underline; text-underline-offset: 3px; }
+.note-prose strong { color: var(--ink); font-weight: 600; }
+.note-prose ol,
+.note-prose ul { margin: 0 0 18px; padding-left: 0; list-style: none; counter-reset: note-list; }
+.note-prose li { position: relative; margin-bottom: 12px; padding-left: 38px; color: var(--muted-foreground); font-size: 16px; line-height: 1.8; }
+.note-prose ol > li { counter-increment: note-list; }
+.note-prose ol > li::before { content: counter(note-list); position: absolute; top: 3px; left: 0; display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: var(--green); color: #fff; font-size: 12px; font-weight: 700; line-height: 1; }
+.note-prose ul > li::before { content: ""; position: absolute; top: 12px; left: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+.note-table-wrap { margin: 6px 0 22px; overflow-x: auto; border: 1px solid var(--muted-line); border-radius: 6px; }
+.note-table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.note-table-wrap th { padding: 12px 14px; background: var(--ink); color: #fff; font-weight: 600; text-align: left; }
+.note-table-wrap td { padding: 11px 14px; border-top: 1px solid var(--muted-line); color: var(--foreground); line-height: 1.55; vertical-align: top; }
+.note-table-wrap tbody tr:nth-child(even) td { background: var(--card); }
+
+.note-faq { margin-top: 4px; }
+.note-author-link { margin: 36px 0 0; padding-top: 18px; border-top: 1px solid var(--muted-line); color: var(--muted-foreground); font-size: 14px; }
+
+/* Карточки заметок */
+.note-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.note-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--muted-line); border-radius: 6px; background: var(--card); color: inherit; text-decoration: none; transition: border-color 180ms ease, transform 180ms ease; }
+.note-card:hover { transform: translateY(-2px); border-color: var(--green); }
+.note-card > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.note-card-copy { display: flex; flex: 1; flex-direction: column; padding: 18px 18px 20px; }
+.note-card-category { margin: 0 0 8px; color: var(--green); font-size: 11px; font-weight: 700; }
+.note-card h3 { margin: 0; color: var(--ink); font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.35; }
+.note-card-description { margin: 10px 0 14px; color: var(--muted-foreground); font-size: 13px; line-height: 1.65; }
+.note-card-meta { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; color: var(--muted-foreground); font-size: 11px; }
+.note-card-meta svg { width: 13px; height: 13px; }
+.note-grid--featured { grid-template-columns: 1fr; margin-bottom: 20px; }
+.note-grid--featured .note-card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.note-grid--featured .note-card > img { height: 100%; min-height: 320px; aspect-ratio: auto; }
+.note-grid--featured .note-card-copy { justify-content: center; padding: 32px; }
+.note-grid--featured .note-card h3 { font-size: 28px; }
+.note-grid--featured .note-card-description { font-size: 15px; }
+
+.notes-index-hero { padding-block: 56px 32px; }
+.notes-index-hero h1 { margin: 10px 0 0; color: var(--ink); font-family: var(--font-display); font-size: 52px; font-weight: 600; line-height: 1.1; }
+.notes-index-hero > p:not(.eyebrow) { max-width: 680px; margin: 18px 0 0; color: var(--muted-foreground); font-size: 16px; line-height: 1.75; }
+.notes-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.notes-filter button { padding: 8px 16px; border: 1px solid var(--muted-line); border-radius: 999px; background: transparent; color: var(--ink); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 160ms ease; }
+.notes-filter button:hover { border-color: var(--green); }
+.notes-filter button.is-active { border-color: var(--green); background: var(--green); color: #fff; }
+.notes-index-list { padding-bottom: 72px; }
+
+.note-related { padding-block: 64px 40px; }
+.note-related-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.note-related-heading h2 { margin: 0; color: var(--ink); font-family: var(--font-display); font-size: 30px; font-weight: 600; }
+.note-related-heading a,
+.editorial-discover-all { display: inline-flex; align-items: center; gap: 5px; color: var(--green-deep); font-size: 13px; font-weight: 600; text-decoration: none; }
+.note-related-heading a svg,
+.editorial-discover-all svg { width: 15px; height: 15px; }
+.editorial-discover-all { margin-top: 22px; }
+
+@media (max-width: 1050px) {
+  .note-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .note-hero,
+  .note-hero--portrait { grid-template-columns: 1fr; gap: 22px; padding-block: 26px 12px; }
+  .note-hero-copy h1 { font-size: 30px; }
+  .note-hero--portrait .note-figure--cover img { aspect-ratio: 4 / 3; }
+  .note-short-answer { padding: 16px 16px; }
+  .note-short-answer p:last-child { font-size: 15px; }
+  .note-prose li { font-size: 15px; padding-left: 34px; }
+  .note-table-wrap table { font-size: 13px; }
+  .note-table-wrap th,
+  .note-table-wrap td { padding: 9px 10px; }
+  .note-grid,
+  .note-grid--featured .note-card { grid-template-columns: 1fr; }
+  .note-grid--featured .note-card > img { min-height: 0; aspect-ratio: 16 / 10; }
+  .note-grid--featured .note-card-copy { padding: 18px 18px 20px; }
+  .note-grid--featured .note-card h3 { font-size: 21px; }
+  .notes-index-hero { padding-block: 32px 22px; }
+  .notes-index-hero h1 { font-size: 36px; }
+  .notes-index-hero > p:not(.eyebrow) { font-size: 15px; }
+  .note-related { padding-block: 44px 28px; }
+  .note-related-heading h2 { font-size: 24px; }
+  .editorial-body { padding-inline: 16px; }
+}
+.note-grid--featured .note-card > img { height: 440px; min-height: 0; }
+.note-card > img[src$=".png"],
+.editorial-teaser > img[src$=".png"] { object-fit: contain; background: #fff7e6; }
+@media (max-width: 760px) {
+  .note-grid--featured .note-card > img { height: auto; }
+}

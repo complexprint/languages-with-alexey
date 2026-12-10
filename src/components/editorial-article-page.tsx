@@ -110,6 +110,7 @@ export function EditorialArticlePage({
         <nav aria-label="Страницы сайта">
           <Link to="/">Главная</Link>
           <Link to={landingPage.to}>{landingPage.label}</Link>
+          <Link to="/zametki">Заметки о языках</Link>
           <a href="#article-contact">Контакты</a>
         </nav>
       </header>
@@ -158,6 +159,7 @@ export function EditorialArticlePage({
       <footer className="editorial-footer section-shell">
         <Link to="/">На главную</Link>
         <Link to={landingPage.to}>{landingPage.label}</Link>
+        <Link to="/zametki">Заметки о языках</Link>
         <Link to={relatedArticle.to}>
           {relatedArticle.title} <ArrowUpRight aria-hidden="true" />
         </Link>

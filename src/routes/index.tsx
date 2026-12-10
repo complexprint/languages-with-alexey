@@ -323,6 +323,7 @@ function HomePage() {
           <a href="#lessons">Направления</a>
           <a href="#format">Формат занятий</a>
           <a href="#faq">Вопросы</a>
+          <Link to="/zametki">Заметки</Link>
           <a href="#contact">Контакты</a>
         </nav>
         <Button asChild size="sm" className="header-cta">
@@ -668,7 +669,8 @@ function HomePage() {
           <Link to="/kitayskiy-yazyk">Основы мандаринского китайского</Link>
         </nav>
         <nav className="section-shell footer-articles-links" aria-label="Статьи о языках">
-          <p>Статьи</p>
+          <p>Заметки о языках</p>
+          <Link to="/zametki">Все заметки</Link>
           {editorialArticles.map((article) => (
             <Link key={article.to} to={article.to}>{article.label}</Link>
           ))}

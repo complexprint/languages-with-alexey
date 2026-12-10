@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { editorialArticles } from "@/components/article-links";
 
 export interface LandingPoint {
   title: string;
@@ -79,9 +78,7 @@ export function FocusedLandingPage({ content }: { content: FocusedLandingPageCon
           {landingLinks.map((item) => (
             <Link key={item.to} to={item.to}>{item.label}</Link>
           ))}
-          {editorialArticles.map((article) => (
-            <Link key={article.to} to={article.to}>{article.label}</Link>
-          ))}
+          <Link to="/zametki">Заметки о языках</Link>
         </nav>
         <Button asChild size="sm" className="header-cta">
           <a href="https://wa.me/4368181411499" target="_blank" rel="noreferrer">

@@ -16,6 +16,10 @@ import { Route as ShkolaIVuzRouteImport } from './routes/shkola-i-vuz'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ZachemUchitAngliyskiyINemetskiyRouteImport } from './routes/zachem-uchit-angliyskiy-i-nemetskiy'
 import { Route as ZachemUchitKitayskiyYazykRouteImport } from './routes/zachem-uchit-kitayskiy-yazyk'
+import { Route as ZametkiIndexRouteImport } from './routes/zametki.index'
+import { Route as ZametkiAvstriyskiyNemeckiyRouteImport } from './routes/zametki.avstriyskiy-nemeckiy'
+import { Route as ZametkiDeloNeVAngliyskomRouteImport } from './routes/zametki.delo-ne-v-angliyskom'
+import { Route as ZametkiTayvanskiyKitayskiyRouteImport } from './routes/zametki.tayvanskiy-kitayskiy'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -54,6 +58,29 @@ const ZachemUchitKitayskiyYazykRoute =
     path: '/zachem-uchit-kitayskiy-yazyk',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ZametkiIndexRoute = ZametkiIndexRouteImport.update({
+  id: '/zametki/',
+  path: '/zametki/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ZametkiAvstriyskiyNemeckiyRoute =
+  ZametkiAvstriyskiyNemeckiyRouteImport.update({
+    id: '/zametki/avstriyskiy-nemeckiy',
+    path: '/zametki/avstriyskiy-nemeckiy',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ZametkiDeloNeVAngliyskomRoute =
+  ZametkiDeloNeVAngliyskomRouteImport.update({
+    id: '/zametki/delo-ne-v-angliyskom',
+    path: '/zametki/delo-ne-v-angliyskom',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ZametkiTayvanskiyKitayskiyRoute =
+  ZametkiTayvanskiyKitayskiyRouteImport.update({
+    id: '/zametki/tayvanskiy-kitayskiy',
+    path: '/zametki/tayvanskiy-kitayskiy',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -63,6 +90,10 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/zachem-uchit-angliyskiy-i-nemetskiy': typeof ZachemUchitAngliyskiyINemetskiyRoute
   '/zachem-uchit-kitayskiy-yazyk': typeof ZachemUchitKitayskiyYazykRoute
+  '/zametki/avstriyskiy-nemeckiy': typeof ZametkiAvstriyskiyNemeckiyRoute
+  '/zametki/delo-ne-v-angliyskom': typeof ZametkiDeloNeVAngliyskomRoute
+  '/zametki/tayvanskiy-kitayskiy': typeof ZametkiTayvanskiyKitayskiyRoute
+  '/zametki/': typeof ZametkiIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -72,6 +103,10 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/zachem-uchit-angliyskiy-i-nemetskiy': typeof ZachemUchitAngliyskiyINemetskiyRoute
   '/zachem-uchit-kitayskiy-yazyk': typeof ZachemUchitKitayskiyYazykRoute
+  '/zametki/avstriyskiy-nemeckiy': typeof ZametkiAvstriyskiyNemeckiyRoute
+  '/zametki/delo-ne-v-angliyskom': typeof ZametkiDeloNeVAngliyskomRoute
+  '/zametki/tayvanskiy-kitayskiy': typeof ZametkiTayvanskiyKitayskiyRoute
+  '/zametki': typeof ZametkiIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -82,6 +117,10 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/zachem-uchit-angliyskiy-i-nemetskiy': typeof ZachemUchitAngliyskiyINemetskiyRoute
   '/zachem-uchit-kitayskiy-yazyk': typeof ZachemUchitKitayskiyYazykRoute
+  '/zametki/avstriyskiy-nemeckiy': typeof ZametkiAvstriyskiyNemeckiyRoute
+  '/zametki/delo-ne-v-angliyskom': typeof ZametkiDeloNeVAngliyskomRoute
+  '/zametki/tayvanskiy-kitayskiy': typeof ZametkiTayvanskiyKitayskiyRoute
+  '/zametki/': typeof ZametkiIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -93,6 +132,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/zachem-uchit-angliyskiy-i-nemetskiy'
     | '/zachem-uchit-kitayskiy-yazyk'
+    | '/zametki/avstriyskiy-nemeckiy'
+    | '/zametki/delo-ne-v-angliyskom'
+    | '/zametki/tayvanskiy-kitayskiy'
+    | '/zametki/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -102,6 +145,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/zachem-uchit-angliyskiy-i-nemetskiy'
     | '/zachem-uchit-kitayskiy-yazyk'
+    | '/zametki/avstriyskiy-nemeckiy'
+    | '/zametki/delo-ne-v-angliyskom'
+    | '/zametki/tayvanskiy-kitayskiy'
+    | '/zametki'
   id:
     | '__root__'
     | '/'
@@ -111,6 +158,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/zachem-uchit-angliyskiy-i-nemetskiy'
     | '/zachem-uchit-kitayskiy-yazyk'
+    | '/zametki/avstriyskiy-nemeckiy'
+    | '/zametki/delo-ne-v-angliyskom'
+    | '/zametki/tayvanskiy-kitayskiy'
+    | '/zametki/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -121,6 +172,10 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ZachemUchitAngliyskiyINemetskiyRoute: typeof ZachemUchitAngliyskiyINemetskiyRoute
   ZachemUchitKitayskiyYazykRoute: typeof ZachemUchitKitayskiyYazykRoute
+  ZametkiAvstriyskiyNemeckiyRoute: typeof ZametkiAvstriyskiyNemeckiyRoute
+  ZametkiDeloNeVAngliyskomRoute: typeof ZametkiDeloNeVAngliyskomRoute
+  ZametkiTayvanskiyKitayskiyRoute: typeof ZametkiTayvanskiyKitayskiyRoute
+  ZametkiIndexRoute: typeof ZametkiIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -174,6 +229,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ZachemUchitKitayskiyYazykRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/zametki/': {
+      id: '/zametki/'
+      path: '/zametki'
+      fullPath: '/zametki/'
+      preLoaderRoute: typeof ZametkiIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/zametki/avstriyskiy-nemeckiy': {
+      id: '/zametki/avstriyskiy-nemeckiy'
+      path: '/zametki/avstriyskiy-nemeckiy'
+      fullPath: '/zametki/avstriyskiy-nemeckiy'
+      preLoaderRoute: typeof ZametkiAvstriyskiyNemeckiyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/zametki/delo-ne-v-angliyskom': {
+      id: '/zametki/delo-ne-v-angliyskom'
+      path: '/zametki/delo-ne-v-angliyskom'
+      fullPath: '/zametki/delo-ne-v-angliyskom'
+      preLoaderRoute: typeof ZametkiDeloNeVAngliyskomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/zametki/tayvanskiy-kitayskiy': {
+      id: '/zametki/tayvanskiy-kitayskiy'
+      path: '/zametki/tayvanskiy-kitayskiy'
+      fullPath: '/zametki/tayvanskiy-kitayskiy'
+      preLoaderRoute: typeof ZametkiTayvanskiyKitayskiyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -185,6 +268,10 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ZachemUchitAngliyskiyINemetskiyRoute: ZachemUchitAngliyskiyINemetskiyRoute,
   ZachemUchitKitayskiyYazykRoute: ZachemUchitKitayskiyYazykRoute,
+  ZametkiAvstriyskiyNemeckiyRoute: ZametkiAvstriyskiyNemeckiyRoute,
+  ZametkiDeloNeVAngliyskomRoute: ZametkiDeloNeVAngliyskomRoute,
+  ZametkiTayvanskiyKitayskiyRoute: ZametkiTayvanskiyKitayskiyRoute,
+  ZametkiIndexRoute: ZametkiIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
