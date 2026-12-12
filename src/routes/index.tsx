@@ -21,7 +21,7 @@ import { ArticleTeaserSection, editorialArticles } from "@/components/article-li
 const faqItems = [
   {
     "question": "Сколько длится и сколько стоит занятие?",
-    "answer": "60 или 90 минут на ваш выбор: 15 € за 60 минут или 22 € за 90 минут."
+    "answer": "Занятие длится 60 минут и стоит 1500 ₽."
   },
   {
     "question": "Как проходит бесплатное знакомство?",
@@ -119,8 +119,8 @@ export const Route = createFileRoute("/")({
             "Подготовка к TestDaF, ÖSD, Goethe-Zertifikat и DSH, разговорный немецкий, немецкий для переезда в Германию и Австрию.",
           offers: {
             "@type": "Offer",
-            price: "15",
-            priceCurrency: "EUR",
+            price: "1500",
+            priceCurrency: "RUB",
             url: "https://alexey-deutsch.ru/",
             description: "Занятие 60 минут. Первое знакомство — бесплатно.",
             availability: "https://schema.org/InStock",
@@ -383,7 +383,7 @@ function HomePage() {
       <div className="fact-ribbon" aria-label="Квалификация и формат">
         <div><strong>8+</strong><span>лет в среде</span></div>
         <div><strong>C2</strong><span>немецкий</span></div>
-        <div><strong>15 €</strong><span>/ 60 мин</span></div>
+        <div><strong>1500 ₽</strong><span>/ 60 мин</span></div>
         <div className="ribbon-note"><span className="status-dot" />Знакомство — бесплатно</div>
       </div>
 
@@ -583,7 +583,7 @@ function HomePage() {
             </div>
             <div className="format-item">
               <span className="format-icon"><Clock3 aria-hidden="true" /></span>
-              <p><strong>60 или 90 минут</strong><small>15 € / 60 мин · 22 € / 90 мин</small></p>
+              <p><strong>60 минут</strong><small>1500 ₽ / 60 мин</small></p>
             </div>
             <div className="format-item">
               <span className="format-icon"><Languages aria-hidden="true" /></span>
@@ -635,7 +635,7 @@ function HomePage() {
             <p className="eyebrow"><span className="eyebrow-dot" />Ваш следующий шаг</p>
             <h2>Готовы заговорить по-немецки?</h2>
             <p>
-              <strong>15 € / 60 мин · 22 € / 90 мин.</strong> Первая встреча-знакомство — бесплатно: обсудим
+              <strong>1500 ₽ / 60 мин.</strong> Первая встреча-знакомство — бесплатно: обсудим
               цель, определим уровень и составим план.
             </p>
             <Button asChild size="lg" className="contact-cta">

@@ -57,7 +57,7 @@ const contactOptions = [
   { href: "mailto:alekseibespechnyi@outlook.com", label: "Email", icon: ArrowUpRight },
 ];
 
-const LESSON_PRICE_LABEL = "15 € / 60 мин";
+const LESSON_PRICE_LABEL = "1500 ₽ / 60 мин";
 
 export function FocusedLandingPage({ content }: { content: FocusedLandingPageContent }) {
   const isHeroPortrait =
@@ -295,7 +295,7 @@ export function FocusedLandingPage({ content }: { content: FocusedLandingPageCon
             <h2 id="focused-contact-heading">{content.contactHeading}</h2>
             <p>{content.contactText}</p>
             <p className="mt-2 text-sm font-medium text-neutral-900">
-              Стоимость занятия: <strong>15 € / 60 мин · 22 € / 90 мин</strong>. Первая встреча-знакомство — бесплатно.
+              Стоимость занятия: <strong>1500 ₽ / 60 мин</strong>. Первая встреча-знакомство — бесплатно.
             </p>
             <Button asChild size="lg" className="focused-contact-cta">
               <a href="https://wa.me/4368181411499" target="_blank" rel="noreferrer">
@@ -325,7 +325,7 @@ export function FocusedLandingPage({ content }: { content: FocusedLandingPageCon
             </div>
             <div className="focused-format-item">
               <span><Clock3 aria-hidden="true" /></span>
-              <p><strong>15 € / 60 мин · 22 € / 90 мин</strong><small>Продолжительность подбираем под задачу</small></p>
+              <p><strong>1500 ₽ / 60 мин</strong><small>Время занятия подбираем под ваш график</small></p>
             </div>
             <div className="focused-format-item">
               <span><Check aria-hidden="true" /></span>
